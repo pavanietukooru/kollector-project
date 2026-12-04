@@ -1,4 +1,4 @@
-function BranchAccessDenied({ user, business, onChooseAnother, onSignOut }) {
+function BranchAccessDenied({ user, business, onChooseAnother }) {
   const displayName = user?.name || user?.email?.split("@")[0] || "Your account";
   const initials = displayName
     .split(/\s+/)
@@ -23,12 +23,9 @@ function BranchAccessDenied({ user, business, onChooseAnother, onSignOut }) {
         <div className="flex items-center gap-3">
           <div className="grid h-8 w-8 place-items-center rounded-full bg-[#1d1d20] text-[11px] font-bold text-white">{initials}</div>
           <div className="hidden text-[14px] font-medium sm:block">{displayName}</div>
-          <button type="button" onClick={() => onSignOut("login")} className="rounded-lg border border-[#e2dcd4] bg-white px-4 py-2 text-[14px] font-semibold hover:bg-[#f8f5f1]">
-            Sign out
-          </button>
+
         </div>
       </header>
-
       <section className="flex min-h-[calc(100vh-66px)] items-center justify-center px-4 py-10">
         <div className="w-full max-w-[482px] rounded-[13px] border border-[#ebe5de] bg-white px-[34px] py-[34px] max-[640px]:px-5">
           <div className="mx-auto mb-3 grid h-[56px] w-[56px] place-items-center rounded-[16px] bg-[#f8e5da] text-[#91390e]">
@@ -47,9 +44,7 @@ function BranchAccessDenied({ user, business, onChooseAnother, onSignOut }) {
             <button type="button" onClick={onChooseAnother} className="h-[46px] w-full rounded-[10px] bg-[#c7470a] text-[14px] font-semibold text-white hover:bg-[#b94309]">
               Choose another branch
             </button>
-            <button type="button" onClick={() => onSignOut("login")} className="h-[46px] w-full rounded-[10px] border border-[#e2dcd4] bg-white text-[14px] font-semibold text-[#1f1d1a] hover:bg-[#f8f5f1]">
-              Sign out
-            </button>
+
           </div>
         </div>
       </section>

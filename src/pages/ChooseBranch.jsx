@@ -26,7 +26,7 @@ const normalizeBranch = (branch) => {
   };
 };
 
-function ChooseBranch({ user, business, onContinue, onBack, onSignOut }) {
+function ChooseBranch({ user, business, onContinue, onBack }) {
   const [selectedId, setSelectedId] = useState(null);
   const [branchOptions, setBranchOptions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -78,13 +78,7 @@ function ChooseBranch({ user, business, onContinue, onBack, onSignOut }) {
           <div className="flex items-center gap-3">
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#1d1d20] text-[12px] font-bold text-white">{initials}</div>
             <span className="text-[15px] font-medium text-[#1f1d1a]">{displayName}</span>
-            <button
-              type="button"
-              onClick={() => onSignOut("login")}
-              className="rounded-lg border border-[#d8d1ca] bg-[#f8f6f3] px-3.5 py-2 text-[14px] font-medium text-[#1e1d1d] hover:bg-white"
-            >
-              Sign out
-            </button>
+
           </div>
         </header>
 
@@ -163,7 +157,7 @@ function ChooseBranch({ user, business, onContinue, onBack, onSignOut }) {
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2.5">
                     <button type="button" onClick={onBack} className="h-[44px] rounded-[10px] bg-[#c7470b] px-4 text-[14px] font-semibold text-white hover:bg-[#b94309]">Back to business selection</button>
-                    <button type="button" onClick={() => onSignOut("login")} className="h-[44px] rounded-[10px] border border-[#e1d9d1] bg-white px-4 text-[14px] font-semibold text-[#1f1f1f] hover:bg-[#f8f6f3]">Sign out</button>
+
                   </div>
                 </div>
               </div>

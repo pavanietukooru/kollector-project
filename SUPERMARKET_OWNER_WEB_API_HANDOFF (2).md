@@ -1265,7 +1265,9 @@ Controller: [supermarket-customers.controller.ts](file:///C:/Users/Nande/OneDriv
   "phone": "+919876543299",
   "email": "ananya.sen@gmail.com",
   "address": "Flat 402, Metro Residency, Madhapur",
-  "notes": "Prefers evening home delivery"
+  "notes": "Prefers evening home delivery",
+  "creditLimit": 15000,
+  "creditDays": 30
 }
 ```
 *Illustrative example — verify actual runtime values and optional fields.*
@@ -1337,7 +1339,7 @@ Each report supports `branchId`, `from`, `to`, `page` (default: 1), and `limit` 
 ```json
 {
   "reports": ["sales", "payments", "cogs"],
-  "format": "XLSX",
+  "format": "EXCEL",
   "branchId": "09c2b3ea-49c4-440f-bbff-a35b5f0ff918",
   "from": "2026-10-01",
   "to": "2026-10-04"

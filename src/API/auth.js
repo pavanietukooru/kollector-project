@@ -1,4 +1,4 @@
-import { authenticate, clearTokens, REFRESH_TOKEN_KEY, request, ACCESS_TOKEN_KEY } from "./client.js";
+import { authenticate, clearTokens, REFRESH_TOKEN_KEY, request, ACCESS_TOKEN_KEY, saveTokens } from "./client.js";
 
 export const authApi = {
 	register: async (body) => {
@@ -26,6 +26,11 @@ export const authApi = {
 	forgotPassword: (body) => request("/auth/password/forgot", { method: "POST", body, auth: false }),
 	requestOtp: (body) => request("/auth/otp/request", { method: "POST", body, auth: false }),
 	verifyOtp: (body) => authenticate("/auth/otp/verify", body),
+	selectOrganization: async (organizationId) => {
+		const payload = await request("/auth/select-organization", { method: "POST", body: { organizationId } });
+		saveTokens(payload);
+		return payload;
+	},
 	resetPassword: (body) => request("/auth/reset-password", { method: "POST", body, auth: false }),
 	me: () => request("/auth/me"),
 	logout: async () => {

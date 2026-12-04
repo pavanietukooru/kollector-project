@@ -47,26 +47,46 @@ export const clearTokens = () => {
 	localStorage.removeItem(REFRESH_TOKEN_KEY);
 };
 
-const refreshAccessToken = async () => {
-	const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY);
-	if (!refreshToken) return false;
+let refreshPromise = null;
 
-	const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ refreshToken }),
-	});
-	if (!response.ok) {
-		clearTokens();
-		return false;
-	}
+const refreshAccessToken = () => {
+	if (refreshPromise) return refreshPromise;
 
-	const payload = await response.json();
-	saveTokens(payload);
-	return Boolean(localStorage.getItem(ACCESS_TOKEN_KEY));
+	refreshPromise = (async () => {
+		const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY);
+		if (!refreshToken) {
+			refreshPromise = null;
+			return false;
+		}
+
+		try {
+			const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ refreshToken }),
+			});
+
+			if (!response.ok) {
+				clearTokens();
+				clearOrganizationId();
+				if (typeof window !== "undefined") window.location.hash = "/login";
+				return false;
+			}
+
+			const payload = await response.json();
+			saveTokens(payload);
+			return Boolean(localStorage.getItem(ACCESS_TOKEN_KEY));
+		} catch {
+			return false;
+		} finally {
+			refreshPromise = null;
+		}
+	})();
+
+	return refreshPromise;
 };
 
-export const request = async (path, { method = "GET", body, auth = true, retry = true, headers: extraHeaders } = {}) => {
+export const request = async (path, { method = "GET", body, auth = true, retry = true, organizationContext = true, headers: extraHeaders } = {}) => {
 	const headers = { Accept: "application/json" };
 	if (body !== undefined) headers["Content-Type"] = "application/json";
 
@@ -76,7 +96,7 @@ export const request = async (path, { method = "GET", body, auth = true, retry =
 	// Attach the active organization context to every authenticated request —
 	// GET, POST, PATCH, PUT and DELETE alike (handoff §1). Omitted when absent
 	// or invalid so the backend never receives an empty organization ID.
-	if (auth) {
+	if (auth && organizationContext) {
 		const organizationId = getOrganizationId();
 		if (organizationId) headers["x-organization-id"] = organizationId;
 	}
@@ -104,7 +124,7 @@ export const request = async (path, { method = "GET", body, auth = true, retry =
 	}
 
 	if (response.status === 401 && auth && retry && await refreshAccessToken()) {
-		return request(path, { method, body, auth, retry: false });
+		return request(path, { method, body, auth, retry: false, organizationContext, headers: extraHeaders });
 	}
 
 	const raw = await response.text();

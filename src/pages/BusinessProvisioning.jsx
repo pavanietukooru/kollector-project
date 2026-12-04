@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-function BusinessProvisioning({ user, business, onComplete, onSignOut }) {
+function BusinessProvisioning({ user, business, onComplete }) {
   const [isRetrying, setIsRetrying] = useState(true);
   const displayName = user?.name || user?.email?.split("@")[0] || "Your account";
   const initials = displayName.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
@@ -30,9 +30,7 @@ function BusinessProvisioning({ user, business, onComplete, onSignOut }) {
         <div className="flex items-center gap-3">
           <div className="grid h-8 w-8 place-items-center rounded-full bg-[#1d1d20] text-[11px] font-bold text-white">{initials}</div>
           <div className="hidden text-[14px] font-medium sm:block">{displayName}</div>
-          <button type="button" onClick={() => onSignOut("login")} className="rounded-lg border border-[#e2dcd4] bg-white px-4 py-2 text-[14px] font-semibold hover:bg-[#f8f5f1]">
-            Sign out
-          </button>
+
         </div>
       </header>
 
@@ -53,9 +51,7 @@ function BusinessProvisioning({ user, business, onComplete, onSignOut }) {
               <button type="button" onClick={() => setIsRetrying(true)} className="h-[48px] w-full rounded-[10px] bg-[#c7470a] text-[14px] font-semibold text-white hover:bg-[#b94309]">
                 Retry
               </button>
-              <button type="button" onClick={() => onSignOut("login")} className="h-[48px] w-full rounded-[10px] border border-[#e2dcd4] bg-white text-[14px] font-semibold text-[#1f1d1a] hover:bg-[#f8f5f1]">
-                Sign out
-              </button>
+
             </div>
           </div>
         ) : (

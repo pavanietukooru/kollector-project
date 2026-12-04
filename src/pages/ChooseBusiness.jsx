@@ -8,15 +8,17 @@ const getBusinessList = (payload) => {
 };
 
 const normalizeBusiness = (business, index) => {
-  const name = business.name || business.businessName || business.organizationName || "Business";
+  const name = business.display_name || business.displayName || business.businessName || business.organizationName || business.name || "Business";
   const initials = name.split(/\s+/).filter(Boolean).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
   const branches = business.branches ?? business.outlets ?? business.locations;
+  const rawType = business.organization_type_code || business.organizationTypeCode || business.businessType || business.organizationType || business.type || "Business";
+  const type = String(rawType).toUpperCase() === "SUPERMARKET" ? "Supermarket" : String(rawType).toUpperCase() === "RESTAURANT" ? "Restaurant" : String(rawType);
 
   return {
     ...business,
     id: business.id ?? business._id ?? business.organizationId ?? business.businessId ?? name,
     name,
-    type: business.type || business.businessType || business.organizationType || "Business",
+    type,
     city: business.city || business.address?.city || "",
     role: business.role || "Owner",
     branches: Array.isArray(branches) ? branches.length : Number(branches) || 1,
@@ -25,7 +27,7 @@ const normalizeBusiness = (business, index) => {
   };
 };
 
-function ChooseBusiness({ user, onContinue, onCreateNewBusiness, onStaffSignIn, onSignOut }) {
+function ChooseBusiness({ user, onContinue, onCreateNewBusiness, onStaffSignIn }) {
   const [selectedId, setSelectedId] = useState(null);
   const [search, setSearch] = useState("");
   const [loadError, setLoadError] = useState(false);
@@ -37,7 +39,17 @@ function ChooseBusiness({ user, onContinue, onCreateNewBusiness, onStaffSignIn, 
     let active = true;
     organizationApi.list()
       .then((payload) => {
-        if (active) setBusinessOptions(getBusinessList(payload).map(normalizeBusiness));
+        if (active) {
+          const options = getBusinessList(payload)
+            .filter((business) => {
+              const employment = String(business.employment_status || business.employmentStatus || "ACTIVE").toUpperCase();
+              const status = String(business.status || "ACTIVE").toUpperCase();
+              return employment === "ACTIVE" && status !== "INACTIVE";
+            })
+            .map(normalizeBusiness);
+          setBusinessOptions(options);
+          if (options.length === 1) setSelectedId(options[0].id);
+        }
       })
       .catch(() => {
         if (active) setLoadError(true);
@@ -86,13 +98,7 @@ function ChooseBusiness({ user, onContinue, onCreateNewBusiness, onStaffSignIn, 
           <div className="flex items-center gap-3">
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#1d1d20] text-[12px] font-bold text-white">{initials}</div>
             <span className="text-[15px] font-medium text-[#1f1d1a]">{displayName}</span>
-            <button
-              type="button"
-              onClick={() => onSignOut("login")}
-              className="rounded-lg border border-[#d8d1ca] bg-[#f8f6f3] px-3.5 py-2 text-[14px] font-medium text-[#1e1d1d] hover:bg-white"
-            >
-              Sign out
-            </button>
+
           </div>
         </header>
 
@@ -154,13 +160,7 @@ function ChooseBusiness({ user, onContinue, onCreateNewBusiness, onStaffSignIn, 
                     >
                       Retry
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onSignOut("login")}
-                      className="h-[44px] rounded-[10px] border border-[#e1d9d1] bg-white px-4 text-[14px] font-semibold text-[#1f1f1f] hover:bg-[#f8f6f3]"
-                    >
-                      Sign out
-                    </button>
+
                   </div>
                 </div>
               </div>
@@ -303,7 +303,7 @@ function ChooseBusiness({ user, onContinue, onCreateNewBusiness, onStaffSignIn, 
                       // Handoff: selecting an organization issues an org-scoped access token.
                       try {
                         await organizationApi.select(organizationId);
-                      } catch (selectError) {
+                      } catch {
                         // Non-fatal: proceed with the previously stored token if the
                         // single-org backend resolves context automatically.
                       }

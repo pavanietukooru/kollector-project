@@ -9,8 +9,15 @@ export const organizationApi = {
 	// Handoff: POST /organizations/select sets the active org context and returns an
 	// organization-scoped accessToken which must replace the stored token.
 	select: async (organizationId) => {
-		const payload = await request("/organizations/select", { method: "POST", body: { organizationId } });
-		saveTokens(payload);
-		return payload;
+		try {
+			const payload = await request("/auth/select-organization", { method: "POST", body: { organizationId } });
+			saveTokens(payload);
+			return payload;
+		} catch (error) {
+			if (error?.status !== 404) throw error;
+			const payload = await request("/organizations/select", { method: "POST", body: { organizationId } });
+			saveTokens(payload);
+			return payload;
+		}
 	},
 };

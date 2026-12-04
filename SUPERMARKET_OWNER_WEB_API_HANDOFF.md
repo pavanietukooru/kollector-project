@@ -658,7 +658,7 @@ Controller: [supermarket-customers.controller.ts](file:///C:/Users/Nande/OneDriv
 Permissions: `SUPERMARKET_VIEW_CUSTOMERS` (read), `SUPERMARKET_MANAGE_CUSTOMERS` (write)
 
 - `GET /supermarket/customers`: Screen 27 (Customers Directory). Query: `search`, `segment`, `status`, `hasKhata`, `page`, `limit`.
-- `POST /supermarket/customers`: Screen 27 (Add Customer Sheet). Body: `name`, `phone`, `email`, `address`, `notes`.
+- `POST /supermarket/customers`: Screen 27 (Add Customer Sheet). Body: `name`, `phone`, `email`, `address`, `notes`, `creditLimit`, `creditDays`.
 
 ### Module 16: Customer Credit & Khata Ledger
 Controller: [supermarket-customers.controller.ts](file:///C:/Users/Nande/OneDrive/Desktop/kollector-backend/src/kollector/supermarket/customers/supermarket-customers.controller.ts)  
@@ -680,7 +680,7 @@ Controller: [supermarket-reports.controller.ts](file:///C:/Users/Nande/OneDrive/
 Required Permission: `SUPERMARKET_VIEW_REPORTS`
 
 - `GET /supermarket/reports` & `GET /supermarket/reports/overview`: Screen 25 (Catalog Overview).
-- `POST /supermarket/reports/export`: Screens 26, 37, 39, 41, 63, 65, 67, 69, 71, 73, 75, 77 (Multi-Export Engine). Body: `reports: string[]`, `format` (`XLSX`, `CSV`, `PDF`), `branchId`, `from`, `to`. Returns Base64-encoded stream.
+- `POST /supermarket/reports/export`: Screens 26, 37, 39, 41, 63, 65, 67, 69, 71, 73, 75, 77 (Multi-Export Engine). Body: `reports: string[]`, `format` (`EXCEL`, `CSV`, `PDF`), `branchId`, `from`, `to`. Returns Base64-encoded stream.
 
 **All 11 Dedicated Report Routes:**
 1. `GET /supermarket/reports/sales`: Screen 36 (Sales Report).

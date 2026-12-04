@@ -47,7 +47,7 @@ const normalizeBusinessPhone = (value) => {
   return trimmed;
 };
 
-function BusinessSetup({ user, onComplete, onSignOut }) {
+function BusinessSetup({ user, onComplete }) {
   const [step, setStep] = useState(0);
   const [message, setMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -174,7 +174,7 @@ function BusinessSetup({ user, onComplete, onSignOut }) {
         <div className="flex items-center gap-3">
           <div className="grid h-8 w-8 place-items-center rounded-full bg-[#1d1d20] text-[11px] font-bold text-white">{initials}</div>
           <div className="hidden text-[14px] font-medium text-[#2b2b2b] sm:block">{displayName}</div>
-          <button className="rounded-lg border border-[#d7d2cc] bg-[#f7f5f2] px-4 py-2 text-[14px] font-medium text-[#2b2b2b] hover:bg-white" type="button" onClick={() => onSignOut("login")}>Sign out</button>
+
         </div>
       </header>
 
@@ -256,16 +256,6 @@ function BusinessSetup({ user, onComplete, onSignOut }) {
 
             {step === 1 && (
               <div className="pt-4">
-                <div className="flex items-center justify-center gap-3 pb-3 text-[12px] font-medium text-[#6b625c]">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#1d1d1d] text-[10px] font-bold text-white">1</span>
-                  <span className="text-[#1d1d1d]">Business type</span>
-                  <span className="text-[#9b948e]">—</span>
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#1d1d1d] text-[10px] font-bold text-white">2</span>
-                  <span className="text-[#1d1d1d]">Name</span>
-                  <span className="text-[#9b948e]">—</span>
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#ece5df] text-[10px] font-bold text-[#5e5853]">3</span>
-                  <span>Details</span>
-                </div>
 
                 <h2 className="mt-3 text-center text-[30px] font-black leading-tight tracking-[-0.05em] text-[#1d1e20] max-[640px]:text-[28px]">Name your business</h2>
                 <p className="mt-2 text-center text-[15px] text-[#5f5b57]">Customers see this name on bills. Staff see it when they sign in.</p>
@@ -292,7 +282,7 @@ function BusinessSetup({ user, onComplete, onSignOut }) {
                     placeholder="Enter your business name"
                     className="mt-2 w-full rounded-xl border border-[#cf4a08] bg-white px-4 py-3 text-[15px] text-[#1d1e20] outline-none placeholder:text-[#807a72] focus:ring-2 focus:ring-[#f3c9ad]"
                   />
-                  <p className="mt-2 text-[12px] text-[#6b625c]">You can change the name later in Settings.</p>
+
                 </div>
 
               </div>

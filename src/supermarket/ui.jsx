@@ -231,7 +231,7 @@ export function useResource(fetcher, deps = []) {
 export const unwrap = (payload, listKeys = []) => {
 	const data = payload?.data ?? payload?.result ?? payload;
 	if (Array.isArray(data)) return data;
-	for (const key of [...listKeys, "items", "results", "rows"]) {
+	for (const key of [...listKeys, "items", "results", "rows", "organizations", "businesses", "branches"]) {
 		if (Array.isArray(data?.[key])) return data[key];
 	}
 	return [];
